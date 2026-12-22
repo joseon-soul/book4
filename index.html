@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hana's Time-Slip to Joseon · Book 4 — Animated Story</title>
+<meta name="description" content="Watch the four animated story chapters of Hana's Time-Slip to Joseon, Book 4 — Starlight over Silla, by Joseon Soul.">
+<meta name="theme-color" content="#f6ecd8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --parchment:#f7edd9;
+    --parchment-deep:#efe0c4;
+    --cream:#fdf7ec;
+    --ink:#2e2018;
+    --ink-soft:#5c4432;
+    --gold:#b0803e;
+    --gold-soft:#c9a56d;
+    --line:#d8c3a2;
+    --shadow:0 18px 40px rgba(74,48,26,.16);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100vh;
+    color:var(--ink);
+    font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+    background:
+      radial-gradient(120% 70% at 50% -10%, #fffaf0 0%, rgba(255,250,240,0) 60%),
+      radial-gradient(90% 60% at 10% 100%, #f0dfbf 0%, rgba(240,223,191,0) 65%),
+      radial-gradient(80% 60% at 95% 15%, #f3e4c8 0%, rgba(243,228,200,0) 60%),
+      var(--parchment);
+    background-attachment:fixed;
+    -webkit-text-size-adjust:100%;
+  }
+  /* faint paper grain */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='180' height='180' filter='url(%23n)' opacity='0.22'/></svg>");
+    mix-blend-mode:multiply;
+  }
+  .wrap{position:relative;z-index:1;max-width:660px;margin:0 auto;padding:28px 20px 56px}
+
+  /* ---------- hero ---------- */
+  .hero{text-align:center;padding:6px 0 20px}
+  .kicker{margin:0;font-family:"Gowun Batang",Georgia,serif;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+  .hero h1{margin:12px 0 0;font-weight:700;line-height:1.02;font-size:clamp(34px,10.5vw,52px);letter-spacing:.005em;color:#3a2618;text-shadow:0 1px 0 #fff8ec, 0 -1px 0 rgba(88,56,30,.12)}
+  .hero h1 span{display:block;font-size:.86em;font-style:italic;font-weight:400;letter-spacing:.01em}
+  .rule{display:flex;align-items:center;justify-content:center;gap:12px;margin:16px 0 14px}
+  .rule i{display:block;height:1px;width:58px;background:linear-gradient(90deg,rgba(176,128,62,0),var(--gold-soft))}
+  .rule i:last-child{background:linear-gradient(90deg,var(--gold-soft),rgba(176,128,62,0))}
+  .rule b{width:7px;height:7px;background:var(--gold);transform:rotate(45deg);display:block;border-radius:1px}
+  .subtitle{margin:0;font-size:clamp(16px,4.4vw,20px);font-style:italic;color:var(--ink-soft)}
+  .lede{margin:14px auto 0;max-width:440px;font-size:15.5px;line-height:1.55;color:#6a5140}
+
+  /* ---------- tabs ---------- */
+  .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:22px 0 18px}
+  .tab{appearance:none;border:1px solid var(--line);cursor:pointer;background:rgba(253,247,236,.72);color:#7a5f45;border-radius:12px;padding:9px 4px 10px;font-family:"Gowun Batang",Georgia,serif;transition:transform .18s ease, box-shadow .18s ease, background .18s ease, color .18s ease}
+  .tab small{display:block;font-size:8.6px;letter-spacing:.14em;text-transform:uppercase;opacity:.75;margin-bottom:3px}
+  .tab strong{display:block;font-size:16px;font-weight:700;line-height:1.1;letter-spacing:.02em}
+  .tab[aria-selected="true"]{background:linear-gradient(180deg,#4a3122,#332215);border-color:#332215;color:#fdf3e2;box-shadow:0 8px 18px rgba(58,38,24,.28);transform:translateY(-1px)}
+  .tab:active{transform:translateY(0)}
+
+  /* ---------- stage ---------- */
+  .stage{position:relative;border-radius:18px;overflow:hidden;background:#1d1410;border:1px solid #3b281b;box-shadow:var(--shadow), 0 0 0 6px rgba(255,250,240,.55)}
+  .stage::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:18px;box-shadow:inset 0 0 40px rgba(0,0,0,.45)}
+  video{display:block;width:100%;height:auto;max-height:70vh;background:#1d1410}
+
+  /* ---------- caption card ---------- */
+  .card{position:relative;margin-top:18px;background:linear-gradient(180deg,rgba(255,252,245,.96),rgba(250,240,222,.96));border:1px solid var(--line);border-radius:16px;padding:20px 20px 18px;box-shadow:0 10px 24px rgba(74,48,26,.10)}
+  .part-no{margin:0 0 6px;font-family:"Gowun Batang",Georgia,serif;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+  .card h2{margin:0;font-size:clamp(22px,6vw,28px);font-weight:700;line-height:1.15;color:#3a2618}
+  .kr{margin:4px 0 0;font-family:"Gowun Batang",Georgia,serif;font-size:14px;color:#8a6c4c;letter-spacing:.04em}
+  .card p.story{margin:12px 0 0;font-size:16px;line-height:1.62;color:#4a3729}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .chip{font-family:"Gowun Batang",Georgia,serif;font-size:11.5px;color:#6b5137;background:rgba(232,214,182,.55);border:1px solid #e0cba8;border-radius:999px;padding:4px 10px}
+  .hint{margin-top:14px;padding-top:12px;border-top:1px dashed #ddc8a8;font-size:13.5px;font-style:italic;color:#7d624a}
+
+  /* ---------- pager ---------- */
+  .pager{display:flex;gap:10px;margin-top:16px}
+  .pager button{flex:1;appearance:none;cursor:pointer;font-family:"Gowun Batang",Georgia,serif;font-size:13px;letter-spacing:.02em;color:#4a3122;background:rgba(253,247,236,.8);border:1px solid var(--line);border-radius:12px;padding:12px 10px}
+  .pager button:disabled{opacity:.38;cursor:default}
+  .pager button:not(:disabled):active{background:#f3e6cd}
+
+  /* ---------- teaser ---------- */
+  .teaser{margin-top:34px;text-align:center;padding:26px 22px 24px;border-radius:18px;color:#fdf3e2;background:linear-gradient(180deg,#2c1d14,#1f1410);box-shadow:var(--shadow);border:1px solid #46301f}
+  .teaser .soon{font-family:"Gowun Batang",Georgia,serif;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-soft)}
+  .teaser h3{margin:8px 0 0;font-size:24px;font-weight:700;letter-spacing:.01em}
+  .teaser h3 em{display:block;font-size:17px;font-style:italic;font-weight:400;color:#f0dcbd;margin-top:4px}
+  .teaser p{margin:12px auto 0;max-width:420px;font-size:14.5px;line-height:1.6;color:#e6d3b6}
+  .teaser .lantern{width:26px;height:34px;margin:0 auto 12px;border-radius:50%/42%;background:radial-gradient(circle at 50% 42%,#ffe6a8,#f2a94e 62%,#c8702a);box-shadow:0 0 22px rgba(255,183,90,.55)}
+
+  /* ---------- footer ---------- */
+  footer{margin-top:30px;text-align:center;color:#8a7060}
+  footer .books{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;font-size:14px;margin-bottom:10px}
+  footer a{color:#7a5836;text-decoration:none;border-bottom:1px solid #d9c2a0;padding-bottom:1px}
+  footer .by{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#a08a6f}
+
+  @media (hover:hover){
+    .tab:hover{border-color:var(--gold-soft);color:#5f452e}
+    .tab[aria-selected="true"]:hover{color:#fdf3e2}
+    .pager button:not(:disabled):hover{background:#f6ead2}
+  }
+  @media (min-width:560px){
+    .wrap{padding:44px 28px 64px}
+    .card{padding:24px 26px 22px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <p class="kicker">The Hana Adventure Coloring Series · Book Four</p>
+    <h1>Hana's Time-Slip <span>to Joseon</span></h1>
+    <div class="rule" aria-hidden="true"><i></i><b></b><i></i></div>
+    <p class="subtitle">Book 4 · Starlight over Silla</p>
+    <p class="lede">Four animated story chapters, told in English. Open the chapter in your coloring book, then watch Hana and Tori follow the compass to the city of curving roofs and the star-gazing tower of Seorabeol.</p>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Story parts">
+    <button class="tab" role="tab" data-part="1" aria-selected="true"><small>Part</small><strong>One</strong></button>
+    <button class="tab" role="tab" data-part="2" aria-selected="false"><small>Part</small><strong>Two</strong></button>
+    <button class="tab" role="tab" data-part="3" aria-selected="false"><small>Part</small><strong>Three</strong></button>
+    <button class="tab" role="tab" data-part="4" aria-selected="false"><small>Part</small><strong>Four</strong></button>
+  </nav>
+
+  <div class="stage">
+    <video id="player" controls playsinline preload="metadata"
+           poster="img/poster1.jpg"
+           aria-label="Animated story chapter">
+      <source id="source" src="part1_30s_story.mp4" type="video/mp4">
+      Your browser cannot play this video. You can still enjoy the story in the book.
+    </video>
+  </div>
+
+  <section class="card" aria-live="polite">
+    <p class="part-no" id="partNo">Part One</p>
+    <h2 id="partTitle">The City Where Roofs Curve</h2>
+    <p class="kr" id="partKr">굽은 지붕의 도시 · the city where roofs curve</p>
+    <p class="story" id="partStory"></p>
+    <div class="chips" id="partChips"></div>
+    <p class="hint" id="partHint"></p>
+  </section>
+
+  <div class="pager">
+    <button id="prevBtn" type="button">← Previous part</button>
+    <button id="nextBtn" type="button">Next part →</button>
+  </div>
+
+  <section class="teaser">
+    <div class="lantern" aria-hidden="true"></div>
+    <p class="soon">Coming Soon</p>
+    <h3>Book 5<em>Four Seasons in Seorak</em></h3>
+    <p>The compass has locked hard north, toward a mountain range that wears snow like a crown. A brass ring still waits for its missing winter — and the compass needle points straight toward Seorak.</p>
+  </section>
+
+  <footer>
+    <div class="books">
+      <a href="https://joseon-soul.github.io/book1/" target="_blank" rel="noopener">Book 1 animated story</a>
+      <a href="https://joseon-soul.github.io/book2/" target="_blank" rel="noopener">Book 2 animated story</a>
+      <a href="https://joseon-soul.github.io/book3/" target="_blank" rel="noopener">Book 3 animated story</a>
+      <a href="https://joseonreborn.com" target="_blank" rel="noopener">joseonreborn.com</a>
+      <a href="https://www.instagram.com/joseonsoul_kr" target="_blank" rel="noopener">@joseonsoul_kr</a>
+    </div>
+    <p class="by">Story &amp; pictures by Joseon Soul</p>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  var PARTS = {
+    1: {
+      no: "Part One",
+      title: "The City Where Roofs Curve",
+      kr: "굽은 지붕의 도시 · the city where roofs curve",
+      story: "Following the words inside the lid, Hana climbs a warm ridge and sees Seorabeol spread like a tide of curving roofs, with the bottle-shaped Cheomseongdae rising in the middle. At night the palace pond of Wolji holds a second palace upside down, and Tori barks softly at the wavering moon. At the market an old craftsman sets a golden crown on her head, and early the next morning the Hwarang riders race the mist down the lane.",
+      chips: ["서라벌 seorabeol · ancient capital of Silla", "첨성대 cheomseongdae · star-gazing tower", "월지 wolji · moonlit palace pond"],
+      hint: "The compass needle points straight at the bottle-shaped stone tower. Look for Cheomseongdae in Scene 2, and trace all eight Silla words in Culture Quest 1."
+    },
+    2: {
+      no: "Part Two",
+      title: "The Keepers of the Stars",
+      kr: "별을 지키는 사람들 · the keepers of the stars",
+      story: "An old caretaker holds a wooden ladder beneath the high window of Cheomseongdae while Hana climbs. That night she lies on a woven mat in the grass, joining twenty-eight star houses with one fingertip while Tori sleeps curled beside her. At dusk they run laughing across Woljeonggyo Bridge, and on a cool stone the compass's star matches the one steady light that never wanders — the North Star.",
+      chips: ["별자리 byeoljari · constellation", "월정교 woljeonggyo · Woljeong Bridge", "북극성 bukgeukseong · North Star"],
+      hint: "Twenty-eight star houses were joined in Part Two. Find the North Star in Scene 16, then design your own gold crown and constellation in Culture Quest 2."
+    },
+    3: {
+      no: "Part Three",
+      title: "Temples of Stone and Gold",
+      kr: "돌과 금의 절 · temples of stone and gold",
+      story: "Morning mist clings to the stone stairs of Bulguksa as Hana climbs, Tori two steps behind. She counts the many tiers of Dabotap, walks a slow circle around quiet Seokgatap and bows under the round dome of Seokguram. At the bell pavilion a low hum rolls across the valley, and in the goldsmith's workshop a warm sheet of gold begins to shine.",
+      chips: ["다보탑 dabotap · Dabotap Pagoda", "석가탑 seokgatap · Seokgatap Pagoda", "범종 beomjong · great temple bell"],
+      hint: "One long bell note rolled over the hills — and in the goldsmith's workshop the sparks flew. Match the five Silla treasures in Culture Quest 3."
+    },
+    4: {
+      no: "Part Four",
+      title: "The Name in the Lid",
+      kr: "뚜껑 속의 이름 · the name in the lid",
+      story: "On the goldsmith's workbench the jade key clicks, and the star-patterned lid rests right over its twin. The goldsmith lays a brass ring in Hana's palm: spring blossoms, summer waves, autumn leaves — and one smooth space still empty. At the gate she waves goodbye and leaves a folded paper with her own star's name. Far to the north, white peaks appear between the clouds, and the compass needle points toward Seorak.",
+      chips: ["사계절 sagyejeol · four seasons", "약속 yaksok · promise", "첫눈 cheonnun · first snow"],
+      hint: "The story does not end here. A single snowflake drifts toward the empty panel — the compass turns north, toward Book 5: Four Seasons in Seorak."
+    }
+  };
+  var ORDER = [1,2,3,4];
+  var current = 1;
+
+  var video  = document.getElementById("player");
+  var source = document.getElementById("source");
+  var elNo    = document.getElementById("partNo");
+  var elTitle = document.getElementById("partTitle");
+  var elKr    = document.getElementById("partKr");
+  var elStory = document.getElementById("partStory");
+  var elChips = document.getElementById("partChips");
+  var elHint  = document.getElementById("partHint");
+  var prevBtn = document.getElementById("prevBtn");
+  var nextBtn = document.getElementById("nextBtn");
+  var tabs = document.querySelectorAll(".tab");
+
+  function render(n, push){
+    var p = PARTS[n];
+    current = n;
+
+    elNo.textContent = p.no;
+    elTitle.textContent = p.title;
+    elKr.textContent = p.kr;
+    elStory.textContent = p.story;
+    elHint.textContent = p.hint;
+    elChips.innerHTML = "";
+    p.chips.forEach(function(text){
+      var s = document.createElement("span");
+      s.className = "chip";
+      s.textContent = text;
+      elChips.appendChild(s);
+    });
+
+    // swap the clip without leaving the old one playing underneath
+    try { video.pause(); } catch(e){}
+    source.src = "part" + n + "_30s_story.mp4";
+    video.poster = "img/poster" + n + ".jpg";
+    video.load();
+
+    tabs.forEach(function(t){
+      t.setAttribute("aria-selected", String(Number(t.dataset.part) === n));
+    });
+    document.title = "Part " + ["One","Two","Three","Four"][n-1] + " · Hana's Time-Slip to Joseon, Book 4";
+
+    prevBtn.disabled = n === ORDER[0];
+    nextBtn.disabled = n === ORDER[ORDER.length - 1];
+    prevBtn.textContent = n > 1 ? "← Part " + ["One","Two","Three","Four"][n-2] : "← Previous part";
+    nextBtn.textContent = n < 4 ? "Part " + ["One","Two","Three","Four"][n] + " →" : "Next part →";
+
+    if(push && window.history && window.history.replaceState){
+      try { window.history.replaceState(null, "", "?part=" + n); } catch(e){}
+    }
+  }
+
+  function go(n){
+    n = Math.min(4, Math.max(1, n));
+    if(n !== current) render(n, true);
+  }
+
+  tabs.forEach(function(t){
+    t.addEventListener("click", function(){ go(Number(t.dataset.part)); });
+  });
+  prevBtn.addEventListener("click", function(){ go(current - 1); });
+  nextBtn.addEventListener("click", function(){ go(current + 1); });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "ArrowRight") go(current + 1);
+    if(e.key === "ArrowLeft")  go(current - 1);
+  });
+
+  var m = /[?&]part=([1-4])\b/.exec(window.location.search);
+  render(m ? Number(m[1]) : 1, false);
+})();
+</script>
+</body>
+</html>
